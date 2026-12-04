@@ -50,7 +50,7 @@ def generate_launch_description():
         output='screen'
     )
 
-    bridge_config_path = PathJoinSubstitution([self_pkg_path, 'config', 'bridge_config.yaml'])
+    bridge_config_path = PathJoinSubstitution([self_pkg_path, 'config', 'bridge_config_ros2_control.yaml'])
     bridge_node = launch_ros.actions.Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
@@ -89,7 +89,9 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         name='rviz2',
-        arguments=['-d', rviz2_config_path])
+        arguments=['-d', rviz2_config_path],
+        parameters=[{'use_sim_time': True}],
+    )
         
     return launch.LaunchDescription([
         action_declare_arg_model_path,
