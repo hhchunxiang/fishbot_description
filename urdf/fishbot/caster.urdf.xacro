@@ -21,7 +21,7 @@
                     <color rgba="0 0 0 0.8"/>
                 </material>
             </collision>
-            <xacro:sphere_inertia m="1" r="0.016"/>
+            <xacro:sphere_inertia m="0.05" r="0.016"/>
         </link>
         <joint name="${caster_name}_caster_joint" type="fixed">
             <parent link="base_link"/>
